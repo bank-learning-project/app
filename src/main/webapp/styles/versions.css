@@ -1,0 +1,35 @@
+.versions-view {
+    box-sizing: border-box;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.versions-view h1 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.15;
+}
+
+.versions-view vaadin-grid {
+    width: 100%;
+    border-radius: 0.75rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.versions-view vaadin-grid::part(body-cell) {
+    overflow-wrap: anywhere;
+}
+
+.versions-view vaadin-grid::part(component-name) {
+    font-weight: 600;
+}
+
+.versions-view vaadin-grid::part(pinned-version) {
+    font-family: ui-monospace, monospace;
+    font-size: 0.875rem;
+}
+
+.versions-view vaadin-grid::part(version-source) {
+    color: var(--vaadin-text-color-secondary);
+}
