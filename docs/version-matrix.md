@@ -1,38 +1,16 @@
-# P0-03. Матрица версий учебного банка
+# [P0-03](https://github.com/bank-learning-project/app/issues/4). Матрица версий учебного банка
 
-Версии для [задачи #4](https://github.com/bank-learning-project/app/issues/4) выбраны 30 ноября 2026 года. На Mac mini, MacBook и в CI используется один набор версий. Для Java выбрана текущая non-LTS ветка. Maven 4 включён как отдельный эксперимент с release candidate.
-
-## Сборка и приложение
-
-| Компонент | Выбранная версия | Что использовать | Источник |
+| Компонент | Выбранная версия | Проверка на Mac mini | Источник |
 | --- | --- | --- | --- |
-| JDK | Eclipse Temurin `27.0.1.1+4` | Одна сборка JDK для Maven и запуска Jetty. | [Temurin 27](https://github.com/adoptium/temurin27-binaries/releases/tag/jdk-27.0.1.1%2B4) |
-| Maven | `4.0.0-rc-7` | Версию дистрибутива задаёт Maven Wrapper. Для первой проверки выбран POM с `modelVersion` `4.0.0`. | [Apache Maven](https://maven.apache.org/docs/4.0.0-rc-7/release-notes.html) |
-| Vaadin Platform | `25.3.7` | BOM `com.vaadin:vaadin-bom` выбирает Flow `25.3.9`. | [Состав выпуска](https://github.com/vaadin/platform/releases/tag/25.3.7) |
-| Node.js | `24.22.3` LTS | Сборка интерфейса. Vaadin 25.3 поддерживает ветку Node.js 24. | [Node.js](https://nodejs.org/en/blog/release/v24.22.3) · [Требования Vaadin](https://vaadin.com/docs/latest/compatibility) |
-| Jetty | `12.1.15` | Внешний контейнер WAR. Окружение Jakarta EE 11 (`ee11-deploy`) предоставляет Servlet 6.1. | [Jetty](https://jetty.org/download.html) · [Jakarta EE 11 в Jetty](https://jetty.org/docs/jetty/12.1/programming-guide/migration/12.0-to-12.1.html) |
-| PostgreSQL | `19.0` | Образ `postgres:19.0-trixie` для отдельной учебной базы. | [PostgreSQL](https://www.postgresql.org/support/versioning/) · [Образ PostgreSQL](https://github.com/docker-library/docs/blob/master/postgres/README.md) |
-| pgJDBC | `42.7.15` | Драйвер приложения `org.postgresql:postgresql`. | [pgJDBC](https://jdbc.postgresql.org/) |
-| Flyway | `13.13.0` | Для `org.flywaydb:flyway-core` и `org.flywaydb:flyway-database-postgresql` выбрана одна версия. В справочнике Redgate старшая проверенная версия PostgreSQL — 18. Сочетание с 19.0 требует запуска. | [Flyway Engine](https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-engine) · [Модуль PostgreSQL](https://documentation.red-gate.com/flyway/reference/database-driver-reference/postgresql-database) |
-
-## Интеграции
-
-| Компонент | Выбранная версия | Граница проверки | Источник |
-| --- | --- | --- | --- |
-| Camunda 8 | `8.10.12` | Отдельный движок и клиент `io.camunda:camunda-client-java` той же версии. | [Выпуски Camunda 8.10](https://docs.camunda.io/docs/reference/announcements-release-notes/8100/8100-release-notes/) |
-| Apache Artemis | `2.57.0` | Отдельный брокер и клиент `org.apache.artemis:artemis-jakarta-client` той же версии. | [Выпуск Artemis](https://artemis.apache.org/components/artemis/download/) · [Клиент Jakarta](https://central.sonatype.com/artifact/org.apache.artemis/artemis-jakarta-client/2.57.0) |
-| Eclipse BIRT | `4.25.0` | Report Engine внутри JVM приложения. | [Дистрибутив BIRT](https://download.eclipse.org/birt/updates/release/4.25.0/) |
-
-## Что предстоит проверить
-
-Все проверки ниже ожидают запуска на выбранных версиях. Уже выполненный запрос через `psql` вернул PostgreSQL 16.15 (Homebrew) на Mac mini. Результат относится к локальной установке.
-
-| Проверка | Как определить успех |
-| --- | --- |
-| Flyway и PostgreSQL 19 | На пустой базе первая команда `migrate` применяет пробную миграцию, `validate` проходит, повторный `migrate` применяет 0 миграций. Сохранить предупреждения о версии СУБД, если они появятся. |
-| WAR, Jetty и JDBC | Maven Wrapper на JDK 27 собирает WAR. После развёртывания в Jetty страница `/versions` показывает версию JVM, версию загруженного JDBC-драйвера и ответ PostgreSQL 19.0 на `SELECT version()`. |
-| Camunda | Java-клиент получает ответ на запрос топологии к запущенному движку. |
-| Artemis | Клиент отправляет одно тестовое сообщение и получает из очереди сообщение с тем же содержимым. |
-| BIRT | Приложение на JDK 27 формирует PDF из минимального шаблона. При открытии PDF виден ожидаемый текст. |
-
-После каждой проверки в задаче или PR указываются команда, фактические версии, результат и существенные предупреждения. По этим результатам обновляется статус матрицы.
+| JDK | Eclipse Temurin `27.0.1.1+4` | Один JDK для Maven и Jetty. Страница `/versions` показала `Eclipse Adoptium 27.0.1.1+4`. | [Temurin 27](https://github.com/adoptium/temurin27-binaries/releases/tag/jdk-27.0.1.1%2B4) |
+| Maven | `4.0.0-rc-7` | Сборка `verify` прошла с моделью POM `4.0.0`. Манифест WAR указал Maven `4.0.0-rc-7`. | [Apache Maven](https://maven.apache.org/docs/4.0.0-rc-7/release-notes.html) |
+| Checkstyle | `14.5.0` | Плагин `maven-checkstyle-plugin:3.6.0` проверил Java и Javadoc на этапе `verify`. Нарушений 0. | [Checkstyle](https://github.com/checkstyle/checkstyle/releases/tag/checkstyle-14.5.0) · [Maven Checkstyle Plugin](https://maven.apache.org/plugins/maven-checkstyle-plugin/check-mojo.html) |
+| Vaadin Platform | `25.3.7` | Страница `/versions` с компонентом Grid открылась в браузере и показала Core `25.3.7` и Flow `25.3.9`. | [Состав выпуска](https://github.com/vaadin/platform/releases/tag/25.3.7) |
+| Node.js | `24.22.3` LTS | Версия задана в POM для сборки фронтенда. В проверенном WAR использован готовый бандл Vaadin. Фактическая версия Node.js в выводе сборки не указана. | [Node.js](https://nodejs.org/en/blog/release/v24.22.3) · [Требования Vaadin](https://vaadin.com/docs/latest/compatibility) |
+| Jetty | `12.1.15` | Внешний Jetty развернул `ROOT.war` в окружении `ee11-deploy`. Приложение сообщило `jetty/12.1.15 (Servlet 6.1)`. | [Jetty](https://jetty.org/download.html) · [Jakarta EE 11 в Jetty](https://jetty.org/docs/jetty/12.1/programming-guide/migration/12.0-to-12.1.html) |
+| PostgreSQL | `19.0` | Для учебной базы выбран образ `postgres:19.0-trixie`. Запрос `SELECT version()` из WAR к `bank_learning` на порту `55432` вернул PostgreSQL `19.0`. | [PostgreSQL](https://www.postgresql.org/support/versioning/) · [Образ PostgreSQL](https://github.com/docker-library/docs/blob/master/postgres/README.md) |
+| pgJDBC | `42.7.15` | Метаданные JDBC-соединения из WAR подтвердили версию драйвера `org.postgresql:postgresql` — `42.7.15`. | [pgJDBC](https://jdbc.postgresql.org/) |
+| Flyway | `13.13.0` | Для `flyway-core` и `flyway-database-postgresql` выбрана одна версия. На PostgreSQL `19.0` CLI применил одну миграцию, `validate` прошёл, повторный `migrate` применил 0 миграций. Flyway предупредил, что последняя проверенная им версия PostgreSQL — `18`. | [Flyway Engine](https://documentation.red-gate.com/flyway/release-notes-and-older-versions/release-notes-for-flyway-engine) · [Модуль PostgreSQL](https://documentation.red-gate.com/flyway/reference/database-driver-reference/postgresql-database) |
+| Camunda 8 | `8.10.12` | В JShell на JDK 27 клиент `io.camunda:camunda-client-java:8.10.12` получил топологию. Размер кластера — `1`, версия шлюза — `8.10.12`. | [Выпуски Camunda 8.10](https://docs.camunda.io/docs/reference/announcements-release-notes/8100/8100-release-notes/) |
+| Apache Artemis | `2.57.0` | Брокер в Docker на `127.0.0.1:61616` прошёл проверку `artemis check node --up`. На JDK 27 клиент `org.apache.artemis:artemis-jakarta-client:2.57.0` отправил и получил `TextMessage` через временную очередь. Текст и `JMSMessageID` совпали. | [Выпуск Artemis](https://artemis.apache.org/components/artemis/download/) · [Клиент Jakarta](https://central.sonatype.com/artifact/org.apache.artemis/artemis-jakarta-client/2.57.0) |
+| Eclipse BIRT | `4.25.0` | В WAR на Jetty `12.1.15` и JDK `27.0.1.1+4` движок сформировал одностраничный PDF. Извлечённый текст совпал с шаблоном `.rptdesign`. Для рендеринга потребовались PDF-эмиттер и JavaScript-плагин BIRT. | [Дистрибутив BIRT](https://download.eclipse.org/birt/updates/release/4.25.0/) |

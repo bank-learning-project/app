@@ -1,0 +1,13 @@
+# Maven build output
+/target/
+/.mvn/target/
+
+# Vaadin frontend build output and dependencies
+/src/main/frontend/generated/
+/node_modules/
+
+# Local editor and macOS files
+/.idea/
+*.iml
+/.vscode/settings.json
+.DS_Store
